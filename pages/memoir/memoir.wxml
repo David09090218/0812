@@ -1,0 +1,74 @@
+<!--pages/memoir/memoir.wxml-->
+<view class="container">
+  <!-- 头部导航 -->
+  <view class="header">
+    <view class="nav-bar">
+      <view class="nav-left" bindtap="goBack">
+        <text class="nav-icon">←</text>
+        <text class="nav-text">返回</text>
+      </view>
+      <view class="nav-title">回忆录</view>
+      <view class="nav-right"></view>
+    </view>
+  </view>
+
+  <!-- 内容区域 -->
+  <view class="content">
+    <!-- 采访数据预览 -->
+    <view wx:if="{{hasInterviewData}}" class="interview-preview">
+      <view class="preview-header">
+        <view class="preview-title">📝 采访内容预览</view>
+        <view class="preview-subtitle">基于您的采访生成回忆录</view>
+      </view>
+
+      <!-- 对话历史 -->
+      <view wx:if="{{conversationHistory.length > 0}}" class="conversation-preview">
+        <view class="section-title">💬 对话记录</view>
+        <view class="conversation-list">
+          <view wx:for="{{conversationHistory}}" wx:key="index" class="conversation-item">
+            <view class="speaker">{{item.type === 'ai' ? '美忆' : '您'}}</view>
+            <view class="message">{{item.content}}</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 照片展示 -->
+      <view wx:if="{{selectedImages.length > 0}}" class="photos-preview">
+        <view class="section-title" bindtap="togglePhotoGallery">
+          📷 相关照片 ({{selectedImages.length}})
+          <view class="toggle-arrow {{showPhotoGallery ? 'active' : ''}}">▼</view>
+        </view>
+        
+        <view wx:if="{{showPhotoGallery}}" class="photo-gallery">
+          <view wx:for="{{selectedImages}}" wx:key="index" class="photo-item" 
+                bindtap="previewImage" data-src="{{item.path || item.url}}">
+            <image src="{{item.path || item.url}}" mode="aspectFill" class="photo-image"></image>
+          </view>
+        </view>
+      </view>
+
+      <!-- 生成回忆录按钮 -->
+      <view class="generate-section">
+        <button class="generate-btn" bindtap="generateMemoirWithPhotos">
+          ✨ 生成完整回忆录
+        </button>
+      </view>
+    </view>
+
+    <!-- 回忆录列表 -->
+    <view class="memoir-list">
+      <view wx:for="{{memoirs}}" wx:key="id" class="memoir-item">
+        <view class="memoir-title">{{item.title}}</view>
+        <view class="memoir-date">{{item.date}}</view>
+        <view class="memoir-preview">{{item.content}}</view>
+      </view>
+      
+      <view wx:if="{{memoirs.length === 0 && !hasInterviewData}}" class="empty-state">
+        <image class="empty-icon" src="/images/memoir.svg" mode="aspectFit"></image>
+        <text class="empty-title">暂无回忆录</text>
+        <text class="empty-subtitle">开始您的第一次采访，创建美好回忆</text>
+        <button class="start-button" bindtap="startInterview">开始采访</button>
+      </view>
+    </view>
+  </view>
+</view>

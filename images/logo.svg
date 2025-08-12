@@ -1,0 +1,14 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF8C42;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFD700;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="60" fill="url(#logoGradient)"/>
+  <path d="M30 45 Q60 25 90 45 Q90 75 60 95 Q30 75 30 45 Z" fill="white" opacity="0.9"/>
+  <circle cx="45" cy="50" r="3" fill="#FF8C42"/>
+  <circle cx="75" cy="50" r="3" fill="#FF8C42"/>
+  <path d="M45 70 Q60 80 75 70" stroke="#FF8C42" stroke-width="2" fill="none"/>
+  <text x="60" y="105" text-anchor="middle" font-family="Arial" font-size="12" fill="white">美忆</text>
+</svg>

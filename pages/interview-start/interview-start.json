@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "采访开始",
+  "usingComponents": {
+    "navigation-bar": "/components/navigation-bar/navigation-bar",
+    "photo-picker": "/components/photo-picker/photo-picker"
+  }
+}

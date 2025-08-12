@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "美忆",
+  "navigationStyle": "custom",
+  "backgroundColor": "#FFF8F0",
+  "backgroundTextStyle": "dark",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 50,
+  "disableScroll": false,
+  "usingComponents": {}
+}

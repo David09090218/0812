@@ -1,0 +1,4 @@
+<!--pages/notes/notes.wxml-->
+<view class="container">
+  <view class="title">随记</view>
+</view>

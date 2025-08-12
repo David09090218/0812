@@ -1,0 +1,70 @@
+<!--pages/interview-prepare/interview-prepare.wxml-->
+<view class="interview-prepare-page">
+  <view class="container">
+    <!-- 头部区域 -->
+    <view class="header-section">
+      <view class="avatar-container">
+        <image class="avatar" src="/images/assistant-avatar.svg" mode="aspectFit"></image>
+        <view class="avatar-decoration"></view>
+      </view>
+    </view>
+
+    <!-- 消息区域 -->
+    <view class="message-section">
+      <view class="message-bubble">
+        <view class="message-content">
+          <text class="typing-text" wx:if="{{isTyping}}">{{typingText}}</text>
+          <text wx:else>{{welcomeMessage}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 权限说明区域 -->
+    <view class="permission-section card">
+      <view class="permission-icon">🎤</view>
+      <view class="permission-title">录音权限申请</view>
+      <view class="permission-desc">
+        为了帮助您更好地记录回忆，美忆需要使用您的手机话筒功能，将您的口述转换为文字。
+      </view>
+      <view class="permission-features">
+        <view class="feature-item">
+          <text class="feature-dot">•</text>
+          <text>支持多种方言识别</text>
+        </view>
+        <view class="feature-item">
+          <text class="feature-dot">•</text>
+          <text>智能语音转文字</text>
+        </view>
+        <view class="feature-item">
+          <text class="feature-dot">•</text>
+          <text>保护您的隐私安全</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 按钮区域 -->
+    <view class="button-section">
+      <button class="btn btn-secondary" bindtap="rejectPermission">
+        暂不使用
+      </button>
+      <button class="btn btn-primary" bindtap="requestPermission">
+        <text class="btn-icon">✓</text>
+        允许使用
+      </button>
+    </view>
+
+    <!-- 底部提示 -->
+    <view class="footer-tip">
+      <text class="tip-icon">💡</text>
+      <text class="tip-text">您可以随时在设置中修改权限</text>
+    </view>
+  </view>
+
+  <!-- 加载遮罩 -->
+  <view class="loading-mask" wx:if="{{loading}}">
+    <view class="loading-content">
+      <image class="loading-icon" src="/images/loading.svg"></image>
+      <text class="loading-text">{{loadingText}}</text>
+    </view>
+  </view>
+</view>

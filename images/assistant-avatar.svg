@@ -1,0 +1,15 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="avatarGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF8C42;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFD700;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="60" fill="url(#avatarGradient)"/>
+  <circle cx="60" cy="45" r="20" fill="white" opacity="0.9"/>
+  <circle cx="50" cy="40" r="2" fill="#FF8C42"/>
+  <circle cx="70" cy="40" r="2" fill="#FF8C42"/>
+  <path d="M50 50 Q60 55 70 50" stroke="#FF8C42" stroke-width="1.5" fill="none"/>
+  <ellipse cx="60" cy="85" rx="25" ry="15" fill="white" opacity="0.9"/>
+  <text x="60" y="105" text-anchor="middle" font-family="Arial" font-size="10" fill="white">助手</text>
+</svg>

@@ -1,0 +1,109 @@
+<!--pages/interview-start/interview-start.wxml-->
+<view class="container">
+  <!-- 自定义导航栏 -->
+  <navigation-bar title="采访开始" showBack="{{true}}"></navigation-bar>
+
+  <!-- AI对话区域 -->
+  <view class="chat-area">
+    <!-- 美忆头像和对话框 -->
+    <view class="ai-message-container">
+      <view class="ai-avatar">
+        <image src="/images/logo.svg" class="avatar-image" mode="aspectFit"></image>
+      </view>
+      <view class="ai-message-bubble">
+        <view class="ai-name">美忆</view>
+        <view class="ai-message">
+          {{currentMessage}}
+          <view wx:if="{{isTyping}}" class="typing-indicator">
+            <view class="typing-dot"></view>
+            <view class="typing-dot"></view>
+            <view class="typing-dot"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 对话历史 -->
+    <view class="conversation-history">
+      <view wx:for="{{conversationHistory}}" wx:key="timestamp" class="message-item">
+        <view wx:if="{{item.type === 'ai'}}" class="ai-message-item">
+          <view class="ai-avatar-small">
+            <image src="/images/logo.svg" class="avatar-image-small" mode="aspectFit"></image>
+          </view>
+          <view class="ai-bubble-small">{{item.content}}</view>
+        </view>
+        <view wx:else class="user-message-item">
+          <view class="user-bubble">{{item.content}}</view>
+          <view class="user-avatar">您</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 录音控制区域 -->
+  <view class="record-control-area">
+    <!-- 开始说话按钮 -->
+    <view wx:if="{{showStartButton && hasRecordPermission && !isRecording}}" class="start-button-container">
+      <button class="start-speak-button" bindtap="startSpeaking">
+        <view class="mic-icon">🎤</view>
+        <text>开始说话</text>
+      </button>
+    </view>
+
+    <!-- 录音状态显示 -->
+    <view wx:if="{{isRecording}}" class="recording-status">
+      <view class="recording-indicator">
+        <view class="recording-dot"></view>
+        <text>正在录音...</text>
+      </view>
+      <view class="recording-time">{{recordTimeText}}</view>
+    </view>
+
+    <!-- 录音控制按钮组 -->
+    <view wx:if="{{showRecordControls}}" class="record-controls">
+      <button class="control-button cancel" bindtap="cancelRecording">取消</button>
+      <button class="control-button finish" bindtap="finishRecording">点击结束</button>
+      <button class="control-button continue" bindtap="continueRecording">继续</button>
+    </view>
+
+    <!-- 录音结果显示 -->
+    <view wx:if="{{recordText}}" class="record-result">
+      <view class="result-title">您说的内容：</view>
+      <view class="result-text">{{recordText}}</view>
+    </view>
+
+    <!-- 权限提示 -->
+    <view wx:if="{{!hasRecordPermission}}" class="permission-tip">
+      <view class="tip-icon">🔒</view>
+      <view class="tip-text">需要录音权限才能开始采访</view>
+      <button class="permission-button" bindtap="requestRecordPermission">
+        申请权限
+      </button>
+    </view>
+
+    <!-- 等待提示 -->
+     <view wx:if="{{waitingForResponse}}" class="waiting-tip">
+       <view class="waiting-icon">⏳</view>
+       <text>正在处理您的回答...</text>
+     </view>
+
+     <!-- 照片选择区域 -->
+     <view class="photo-section">
+       <!-- 照片切换按钮 -->
+       <view class="photo-toggle" bindtap="togglePhotoSection">
+         <view class="toggle-icon">📷</view>
+         <text class="toggle-text">{{showPhotoSection ? '收起照片' : '添加照片'}}</text>
+         <view class="toggle-arrow {{showPhotoSection ? 'active' : ''}}">▼</view>
+       </view>
+
+       <!-- 照片选择器 -->
+       <view wx:if="{{showPhotoSection}}" class="photo-picker-container">
+         <photo-picker 
+           maxCount="{{maxImageCount}}"
+           imageList="{{selectedImages}}"
+           bind:change="onImageChange"
+         ></photo-picker>
+       </view>
+     </view>
+   </view>
+</view>

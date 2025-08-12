@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "回忆录", 
+  "usingComponents": {
+    "photo-picker": "/components/photo-picker/photo-picker"
+  }
+}

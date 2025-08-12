@@ -1,0 +1,92 @@
+<!--pages/welcome/welcome.wxml-->
+<view class="welcome-page">
+  <!-- 顶部操作栏 -->
+  <view class="top-bar">
+    <view class="top-bar-btn" bindtap="showShareMenu">
+      <text class="iconfont">⋯</text>
+    </view>
+    <view class="top-bar-btn" bindtap="exitApp">
+      <text class="iconfont">✕</text>
+    </view>
+  </view>
+
+  <!-- 分享菜单 -->
+  <view class="share-menu {{showShare ? 'slide-up' : ''}}" wx:if="{{showShare}}">
+    <view class="share-item" bindtap="addToMiniProgram">添加到我的小程序</view>
+    <view class="share-item" bindtap="addToDesktop">添加到桌面</view>
+    <view class="share-item" bindtap="shareToFriend">转发给朋友</view>
+    <view class="share-item" bindtap="shareToMoments">分享到朋友圈</view>
+  </view>
+
+  <!-- 遮罩层 -->
+  <view class="mask" wx:if="{{showShare}}" bindtap="hideShareMenu"></view>
+
+  <!-- 主体内容 -->
+  <view class="container">
+    <!-- Logo和标题区域 -->
+    <view class="header-section fade-in">
+      <view class="logo-container">
+        <image class="logo" src="/images/logo.png" mode="aspectFit" bindlongpress="onLogoLongPress"></image>
+      </view>
+      <view class="title">欢迎来到美忆！</view>
+      <view class="brand-name">美忆</view>
+      <view class="main-slogan">美忆 您的回忆录专家</view>
+      <view class="sub-slogan">让人生更美好</view>
+    </view>
+
+    <!-- 功能亮点展示 -->
+    <view class="features-section card fade-in">
+      <view class="feature-grid">
+        <view class="feature-item">
+          <text class="feature-icon">✨</text>
+          <view class="feature-text">容易上手</view>
+        </view>
+        <view class="feature-item">
+          <text class="feature-icon">🎯</text>
+          <view class="feature-text">写得轻松</view>
+        </view>
+        <view class="feature-item">
+          <text class="feature-icon">📖</text>
+          <view class="feature-text">即时收获</view>
+        </view>
+        <view class="feature-item">
+          <text class="feature-icon">📤</text>
+          <view class="feature-text">分享容易</view>
+        </view>
+        <view class="feature-item">
+          <text class="feature-icon">👨‍👩‍👧‍👦</text>
+          <view class="feature-text">家庭共创</view>
+        </view>
+        <view class="feature-item">
+          <text class="feature-icon">📷</text>
+          <view class="feature-text">插入照片</view>
+        </view>
+        <view class="feature-item">
+          <text class="feature-icon">🎵</text>
+          <view class="feature-text">生成有声书</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 行动号召按钮 -->
+    <view class="action-section fade-in">
+      <button class="btn btn-primary start-btn" bindtap="startJourney">
+        <text class="btn-icon">🚀</text>
+        开启回忆之旅！
+      </button>
+      
+      <button class="btn btn-secondary gift-btn" bindtap="giftToFamily">
+        <text class="btn-icon">🎁</text>
+        赠送家人
+      </button>
+    </view>
+
+
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <image class="loading-icon" src="/images/loading.svg"></image>
+    <text class="loading-text">正在准备您的回忆之旅...</text>
+  </view>
+</view>

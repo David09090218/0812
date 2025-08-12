@@ -1,0 +1,58 @@
+<!-- components/photo-picker/photo-picker.wxml -->
+<view class="photo-picker">
+  <!-- 图片网格 -->
+  <view class="image-grid">
+    <!-- 已选择的图片 -->
+    <view 
+      wx:for="{{tempImageList}}" 
+      wx:key="index" 
+      class="image-item"
+      data-index="{{index}}"
+      bindtap="previewImage"
+    >
+      <image 
+        src="{{item.url}}" 
+        class="image" 
+        mode="aspectFill"
+      ></image>
+      
+      <!-- 删除按钮 -->
+      <view 
+        wx:if="{{showDelete && !disabled}}"
+        class="delete-btn"
+        data-index="{{index}}"
+        bindtap="deleteImage"
+        catchtap="deleteImage"
+      >
+        <text class="delete-icon">×</text>
+      </view>
+      
+      <!-- 图片信息 -->
+      <view class="image-info">
+        <text class="image-size">{{item.sizeText}}</text>
+      </view>
+    </view>
+    
+    <!-- 添加按钮 -->
+    <view 
+      wx:if="{{tempImageList.length < maxCount && !disabled}}"
+      class="add-btn"
+      bindtap="chooseImage"
+    >
+      <view class="add-icon">
+        <text class="plus-icon">+</text>
+      </view>
+      <text class="add-text">添加照片</text>
+    </view>
+  </view>
+  
+  <!-- 提示信息 -->
+  <view class="tips" wx:if="{{tempImageList.length === 0}}">
+    <text class="tip-text">📷 点击添加照片，让回忆更加生动</text>
+  </view>
+  
+  <!-- 图片数量提示 -->
+  <view class="count-info" wx:if="{{tempImageList.length > 0}}">
+    <text class="count-text">已选择 {{tempImageList.length}}/{{maxCount}} 张照片</text>
+  </view>
+</view>

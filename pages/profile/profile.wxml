@@ -1,0 +1,4 @@
+<!--pages/profile/profile.wxml-->
+<view class="container">
+  <view class="title">我的</view>
+</view>

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "准备开始",
+  "backgroundColor": "#FFF8F0",
+  "backgroundTextStyle": "dark",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 50,
+  "usingComponents": {}
+}
